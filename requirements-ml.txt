@@ -1,0 +1,7 @@
+# Core ML stack for train.py / predict_core.py (install in the same venv you use for the UI).
+# Fixes "Could not deserialize class Functional ... keras.src.models.functional" when
+# keras and tensorflow are mismatched or only tensorflow is installed.
+tensorflow>=2.15
+keras>=3.0.0
+numpy
+pillow

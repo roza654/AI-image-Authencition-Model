@@ -1,0 +1,5 @@
+# Gradio UI deps. Install with:
+#   python3 -m pip install --user -r requirements-ui.txt
+# (Use `pip` only if your shell has it; `python3 -m pip` always works.)
+gradio>=4.0,<5
+huggingface_hub>=0.19,<0.26

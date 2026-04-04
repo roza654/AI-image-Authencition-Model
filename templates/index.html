@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Fake Image Detector</title>
+    <style>
+        body {
+            font-family: Arial;
+            text-align: center;
+            background: #f5f5f5;
+        }
+        .box {
+            margin: 50px auto;
+            padding: 20px;
+            max-width: 520px;
+            width: 92%;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+        img {
+            max-width: 100%;
+            margin-top: 15px;
+            border-radius: 10px;
+        }
+        .fake { color: red; font-weight: bold; }
+        .real { color: green; font-weight: bold; }
+    </style>
+</head>
+<body>
+
+<div class="box">
+    <h2>🧠 Fake Image Detector</h2>
+
+    <form method="POST" enctype="multipart/form-data">
+        <input type="file" name="image" accept="image/png,image/jpeg,image/jpg" required><br><br>
+        <button type="submit">Upload &amp; Detect</button>
+    </form>
+
+    {% if error %}
+        <p style="color:#c00;margin-top:12px;">{{ error }}</p>
+    {% endif %}
+
+    {% if image_url %}
+        {% if saved_name %}
+        <p style="font-size:0.8em;color:#666;margin-top:14px;">Uploaded: <code>uploads/{{ saved_name }}</code></p>
+        {% endif %}
+        <img src="{{ image_url }}" alt="Uploaded image" style="max-width:100%;width:auto;max-height:420px;height:auto;margin-top:8px;border-radius:10px;">
+    {% endif %}
+
+    {% if result %}
+        <h3 class="{{ 'fake' if result.label == 'Fake' else 'real' }}">
+            {{ result.label }}
+        </h3>
+
+        <p>P(real): {{ "%.2f"|format(result.p_real) }}</p>
+        <p>P(fake): {{ "%.2f"|format(result.p_fake) }}</p>
+        <p style="font-size:0.9em;color:#555;">Raw model P(real): {{ "%.2f"|format(result.p_real_model) }}</p>
+
+        <p><b>Reason:</b> {{ result.reason }}</p>
+        {% if result.flow_note %}
+        <p style="font-size:0.88em;color:#333;">{{ result.flow_note }}</p>
+        {% endif %}
+    {% endif %}
+</div>
+
+</body>
+</html>
